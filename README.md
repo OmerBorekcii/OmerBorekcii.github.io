@@ -1,2 +1,2 @@
-# OmerBorekcii.github.io
-OmerBorekcii Homepage
+ADS 352 Dersi
+Ders için örnek site oluşturma deposudur.
