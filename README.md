@@ -1,2 +1,1 @@
-ADS 352 Dersi
-Ders için örnek site oluşturma deposudur.
+ADS 352 dersi için örnek site oluşturma deposudur.
