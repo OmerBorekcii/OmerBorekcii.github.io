@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ad Soyad — Kişisel Web Sayfası</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-text: #115e59;
+      --radius: 14px;
+      --max-w: 960px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Üst Menü */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 246, 242, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Giriş (Hero) */
+    .hero {
+      padding: 88px 0 64px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-text);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Bölümler */
+    section {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .about-text p + p {
+      margin-top: 12px;
+    }
+
+    .about-text {
+      color: var(--muted);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .info-label {
+      color: var(--muted);
+    }
+
+    .info-value {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Beceriler */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Projeler */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .project-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .project-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    /* İletişim */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 50ch;
+      margin-top: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 56px 0 44px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">Ad Soyad</a>
+      <ul class="nav-links">
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#beceriler">Beceriler</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" style="border-top: 0;">
+      <span class="badge">Açık Kaynak &amp; Web Teknolojileri</span>
+      <h1>Merhaba, ben Ad Soyad.</h1>
+      <p>
+        Yazılım geliştirme, açık kaynak projeler ve web teknolojileri ile ilgileniyorum.
+        Bu sayfa, GitHub Pages üzerinde yayınlanan kişisel web sitemdir.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#iletisim">İletişime Geç</a>
+        <a class="btn btn-secondary" href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer">GitHub Profilim</a>
+      </div>
+    </section>
+
+    <section id="hakkimda">
+      <h2 class="section-title">Hakkımda</h2>
+      <div class="about-grid">
+        <div class="card about-text">
+          <p>
+            Üniversite eğitimim boyunca algoritma, veri yapıları, web geliştirme ve açık kaynak
+            yazılım kültürü üzerine çalışıyorum.
+          </p>
+          <p>
+            Öğrendiğim teknolojileri küçük ve anlaşılır projelerle pekiştirmeyi, kodlarımı GitHub
+            üzerinde düzenli şekilde paylaşmayı seviyorum.
+          </p>
+        </div>
+        <div class="card">
+          <ul class="info-list">
+            <li>
+              <span class="info-label">Okul</span>
+              <span class="info-value">Gazi Üniversitesi</span>
+            </li>
+            <li>
+              <span class="info-label">Alan</span>
+              <span class="info-value">Yazılım &amp; Açık Kaynak</span>
+            </li>
+            <li>
+              <span class="info-label">Konum</span>
+              <span class="info-value">Ankara, Türkiye</span>
+            </li>
+            <li>
+              <span class="info-label">Durum</span>
+              <span class="info-value">Öğrenci</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="beceriler">
+      <h2 class="section-title">Beceriler &amp; İlgi Alanları</h2>
+      <div class="skills-wrap">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+        <span class="skill-tag">GitHub Pages</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">C / C++</span>
+        <span class="skill-tag">Linux Temelleri</span>
+        <span class="skill-tag">Açık Kaynak Katkısı</span>
+      </div>
+    </section>
+
+    <section id="projeler">
+      <h2 class="section-title">Projeler</h2>
+      <div class="projects-grid">
+        <article class="card project-card">
+          <span class="project-tag">Web</span>
+          <h3>Kişisel Web Sitesi</h3>
+          <p>GitHub Pages üzerinde barındırılan, tek dosyalık HTML ve gömülü CSS kişisel sayfa.</p>
+          <a class="project-link" href="https://github.com/kullaniciadi/kullaniciadi.github.io" target="_blank" rel="noopener noreferrer">Repoyu Gör &rarr;</a>
+        </article>
+
+        <article class="card project-card">
+          <span class="project-tag">Algoritma</span>
+          <h3>Veri Yapıları Çalışmaları</h3>
+          <p>Bağlı listeler, ağaçlar ve sıralama algoritmaları için örnek uygulamalar.</p>
+          <a class="project-link" href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer">Repoyu Gör &rarr;</a>
+        </article>
+
+        <article class="card project-card">
+          <span class="project-tag">Araçlar</span>
+          <h3>CLI Not Uygulaması</h3>
+          <p>Terminal üzerinden hızlı not alma ve listeleme yapan basit Python aracı.</p>
+          <a class="project-link" href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer">Repoyu Gör &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <div class="card contact-box">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 0;">İletişim</h2>
+          <p>Projeler veya iş birlikleri için bana e-posta ya da GitHub üzerinden ulaşabilirsiniz.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:ornek@eposta.com">ornek@eposta.com</a>
+          <a class="btn btn-secondary" href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>&copy; 2026 Ad Soyad</span>
+    <span>GitHub Pages ile yayınlanmıştır</span>
+  </footer>
+</body>
+</html>
